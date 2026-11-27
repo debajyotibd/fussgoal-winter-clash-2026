@@ -1,0 +1,53 @@
+# Deploys the site to GitHub Pages.
+# The admin password comes from the PASS secret of the "github-pages" environment.
+# Only its salted SHA-256 hash is written into the published index.html; the plain password is never published.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build site with password hash
+        env:
+          PASS: ${{ secrets.PASS }}
+        run: |
+          if [ -z "$PASS" ]; then
+            echo "::error::The PASS secret is missing from the github-pages environment."
+            exit 1
+          fi
+          HASH=$(printf '%s' "fussgoal-winter-clash:$PASS" | sha256sum | cut -d' ' -f1)
+          mkdir -p _site
+          sed "s/const PASS_HASH = '[0-9a-f]*';/const PASS_HASH = '$HASH';/" index.html > _site/index.html
+          if ! grep -q "const PASS_HASH = '$HASH';" _site/index.html; then
+            echo "::error::Could not find the PASS_HASH line in index.html."
+            exit 1
+          fi
+          echo "Password hash applied."
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

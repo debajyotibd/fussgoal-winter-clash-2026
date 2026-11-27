@@ -274,7 +274,11 @@
 <script>
 (() => {
   const KEY = 'fussgoal-winter-clash-2026-v2';
-  // The admin password is read at unlock time from PASS=... in the .env file next to this page.
+  // Admin password:
+  //  • On GitHub Pages the deploy workflow replaces PASS_HASH with SHA-256(PASS_SALT + secret PASS).
+  //  • Locally (PASS_HASH empty) it is read at unlock time from PASS=... in the .env file next to this page.
+  const PASS_SALT = 'fussgoal-winter-clash:';
+  const PASS_HASH = '';
   const ENV_FILE = '.env';
   const UNLOCK_KEY = KEY + ':unlocked';
   const LIMITS = { players: [2, 128], groups: [1, 32] };
@@ -1024,6 +1028,11 @@
 
   // ---------- actions ----------
   // ---------- password ----------
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
   // Reads PASS from .env on every unlock attempt, so edits to .env apply without touching this page.
   async function readEnvPassword() {
     let res;
@@ -1034,7 +1043,7 @@
         ? 'The browser cannot read .env when the page is opened as a file. Open it through a local web server, for example: python -m http.server'
         : 'Could not load the .env file.');
     }
-    if (!res.ok) throw new Error(`Could not load the .env file (HTTP ${res.status}).`);
+    if (!res.ok) throw new Error(`No admin password is configured for this site (.env not found, HTTP ${res.status}). On GitHub Pages, deploy with the GitHub Actions workflow so the PASS secret is applied.`);
     const text = await res.text();
     const m = text.match(/^\s*(?:export\s+)?PASS\s*=\s*(.*?)\s*$/m);
     let pass = m ? m[1].replace(/^(['"])(.*)\1$/, '$2') : '';
@@ -1059,9 +1068,14 @@
     const err = document.getElementById('pwError');
     const input = document.getElementById('pwInput');
     const showErr = msg => { err.textContent = msg; err.hidden = false; input.select(); };
-    let pass;
-    try { pass = await readEnvPassword(); } catch (ex) { return showErr(ex.message); }
-    if (input.value !== pass) return showErr('Wrong password.');
+    if (PASS_HASH) {
+      if (!(window.crypto && crypto.subtle)) return showErr('This browser blocks password checking on this address. Use the https:// link.');
+      if (await sha256(PASS_SALT + input.value) !== PASS_HASH) return showErr('Wrong password.');
+    } else {
+      let pass;
+      try { pass = await readEnvPassword(); } catch (ex) { return showErr(ex.message); }
+      if (input.value !== pass) return showErr('Wrong password.');
+    }
     document.getElementById('pwDialog').close();
     editMode = true;
     try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {}

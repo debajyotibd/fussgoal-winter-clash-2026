@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fussgoal Winter Clash 2026</title>
+<meta name="description" content="Tournament hub for Fussgoal Winter Clash 2026 — EA SPORTS FC. Groups, fixtures, standings and knockout bracket.">
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --surface: #ffffff;
+    --surface-2: #f7f9fc;
+    --border: #dde3ec;
+    --text: #142033;
+    --muted: #5d6b80;
+    --accent: #1b7fd1;
+    --accent-soft: #e3f0fb;
+    --q-bg: #e3f3e8;
+    --q-text: #17733a;
+    --gold: #c8920a;
+    --danger: #c0392b;
+    --danger-bg: #fdecea;
+    --hero-1: #0d1b33;
+    --hero-2: #17345e;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(16, 32, 60, .06), 0 4px 16px rgba(16, 32, 60, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a111e; --surface: #111b2c; --surface-2: #16223a; --border: #24324a;
+      --text: #e7eef8; --muted: #94a3ba; --accent: #5cb8ff; --accent-soft: #15304d;
+      --q-bg: #133525; --q-text: #6fdc99; --gold: #f2c14e; --danger: #ff7b6b; --danger-bg: #3a1714;
+      --hero-1: #060c18; --hero-2: #12284a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a111e; --surface: #111b2c; --surface-2: #16223a; --border: #24324a;
+    --text: #e7eef8; --muted: #94a3ba; --accent: #5cb8ff; --accent-soft: #15304d;
+    --q-bg: #133525; --q-text: #6fdc99; --gold: #f2c14e; --danger: #ff7b6b; --danger-bg: #3a1714;
+    --hero-1: #060c18; --hero-2: #12284a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  header.hero {
+    background: radial-gradient(1200px 300px at 50% -80px, rgba(120,190,255,.35), transparent 70%),
+                linear-gradient(180deg, var(--hero-1), var(--hero-2));
+    color: #fff; padding: 28px 0 0; position: relative; overflow: hidden;
+  }
+  header.hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 20%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 30% 60%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 55% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 75% 70%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 90% 15%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 45% 85%, #fff 50%, transparent 51%);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; position: relative; z-index: 1; flex-wrap: wrap; }
+  .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #a9cff5; margin: 0 0 4px; }
+  h1 { margin: 0; font-size: clamp(24px, 5vw, 36px); line-height: 1.15; letter-spacing: .01em; }
+  .hero-meta { margin: 8px 0 0; color: #c9dcf2; font-size: 14px; }
+  .hero-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .icon-btn {
+    border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff;
+    border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 13px; white-space: nowrap;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,.16); }
+  .icon-btn.on { background: #ffd65a; color: #1b1b1b; border-color: #ffd65a; }
+  .progress { margin: 18px 0 0; position: relative; z-index: 1; }
+  .progress-bar { height: 6px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; }
+  .progress-bar span { display: block; height: 100%; background: linear-gradient(90deg, #7fd0ff, #ffffff); border-radius: 99px; transition: width .3s; }
+  .progress-label { font-size: 12px; color: #c9dcf2; margin-top: 6px; }
+
+  nav.tabs { display: flex; gap: 4px; margin-top: 18px; overflow-x: auto; position: relative; z-index: 1; scrollbar-width: none; }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs button {
+    background: transparent; border: 0; color: #c9dcf2; padding: 10px 14px; cursor: pointer;
+    border-radius: 10px 10px 0 0; white-space: nowrap; font-weight: 500;
+  }
+  nav.tabs button:hover { color: #fff; }
+  nav.tabs button[aria-selected="true"] { background: var(--bg); color: var(--text); }
+
+  main { padding: 24px 0 48px; }
+  section[hidden] { display: none; }
+
+  .banner { background: var(--accent-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 16px; font-size: 14px; }
+  .banner.edit { background: #fff5d1; color: #5a4300; border-color: #f0d77a; }
+  :root[data-theme="dark"] .banner.edit { background: #3a2f0b; color: #ffe08a; border-color: #6b561a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .banner.edit { background: #3a2f0b; color: #ffe08a; border-color: #6b561a; } }
+  .errors { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); border-radius: 8px; padding: 10px 14px; margin-top: 14px; font-size: 14px; }
+  .errors ul { margin: 0; padding-left: 18px; }
+  .summary { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-top: 14px; font-size: 14px; }
+  .summary ul { margin: 0; padding-left: 18px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+  .stage-label { text-align: center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .arrow { text-align: center; color: var(--muted); margin: 12px 0; font-size: 18px; }
+  h2 { font-size: 20px; margin: 0 0 14px; }
+  h3 { font-size: 16px; margin: 0 0 10px; }
+  .sub { color: var(--muted); font-size: 13px; margin: -8px 0 12px; }
+
+  .glist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .glist li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; background: var(--surface-2); }
+  .glist li.q { background: var(--q-bg); }
+  .glist .pos { min-width: 18px; color: var(--muted); font-weight: 600; font-size: 14px; }
+  .glist li.q .pos { color: var(--q-text); }
+  .glist .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .glist .pts { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+  .glist .ok { color: var(--q-text); font-size: 13px; font-weight: 700; }
+
+  .ko { text-align: center; }
+  .ko .title { font-weight: 700; margin-bottom: 6px; }
+  .ko .side { font-size: 16px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .ko .side .agg { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 1.2em; }
+  .ko .side.win { font-weight: 700; }
+  .ko .side.lose { color: var(--muted); }
+  .ko .vs { color: var(--muted); font-size: 12px; margin: 4px 0; }
+  .ko .note { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .placeholder { color: var(--muted); font-style: italic; }
+
+  .champion { text-align: center; padding: 8px 0 0; }
+  .trophy { font-size: 34px; color: var(--gold); line-height: 1; }
+  .champion .label { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .champion .name { font-size: 24px; font-weight: 800; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  td.player, th.player { text-align: left; }
+  td.player { font-weight: 500; white-space: nowrap; }
+  tr.q td { background: var(--q-bg); }
+  tr.q td:first-child { box-shadow: inset 3px 0 0 var(--q-text); }
+  td.pts { font-weight: 700; }
+  .legend { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  .round { margin-top: 16px; }
+  .round-title { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 6px; }
+  .match {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 8px; background: var(--surface-2); margin-bottom: 6px;
+  }
+  .match .h { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .match .a { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .match .w { font-weight: 700; }
+  .score { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; font-weight: 700; min-width: 64px; justify-content: center; }
+  .score .pending { color: var(--muted); font-weight: 500; font-size: 13px; }
+  .score input {
+    width: 44px; text-align: center; padding: 5px 2px; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--surface); font-weight: 700;
+  }
+  .score input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; margin-left: 6px; vertical-align: middle; }
+  .pens { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+  .pens select { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); }
+  .ko-round { margin-bottom: 22px; }
+  .ov-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 10px; }
+  @media (max-width: 480px) { .ov-row { grid-template-columns: 1fr; } }
+  .ov-row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 500; min-width: 0; }
+  .ov-row select { padding: 7px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 14px; width: 100%; }
+  .ov-row select.manual { border-color: var(--gold); box-shadow: inset 3px 0 0 var(--gold); }
+  .manual-note { color: var(--gold); font-size: 12px; font-weight: 600; margin: -6px 0 10px; }
+  .ov-row input { padding: 7px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 14px; width: 100%; }
+  .legs-sel { text-transform: none; letter-spacing: normal; font-size: 13px; padding: 3px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); margin-left: 2px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .card-head h3 { margin: 0; }
+  .small-btn { padding: 4px 10px; font-size: 12px; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+  .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 500; }
+  .form-grid input, .form-grid select { padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 15px; }
+  .form-grid .hint { font-weight: 400; font-size: 11px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .btn { border: 1px solid var(--border); background: var(--surface); padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .btn:hover { background: var(--surface-2); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  :root[data-theme="dark"] .btn.primary { color: #06213a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #06213a; } }
+  .btn.danger { color: var(--danger); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+
+  dl.settings { display: grid; grid-template-columns: max-content 1fr; margin: 0; }
+  dl.settings dt, dl.settings dd { padding: 10px 12px; border-bottom: 1px solid var(--border); margin: 0; }
+  dl.settings dt { color: var(--muted); font-size: 14px; }
+  dl.settings dd { font-weight: 600; }
+  @media (max-width: 480px) { dl.settings { grid-template-columns: 1fr; } dl.settings dt { border-bottom: 0; padding-bottom: 0; } }
+  ol.rules { padding-left: 20px; margin: 0; }
+  ol.rules li { margin-bottom: 8px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 16px 32px; }
+
+  dialog#pwDialog {
+    border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+    box-shadow: 0 10px 40px rgba(0,0,0,.35); padding: 20px; width: min(92vw, 360px);
+  }
+  dialog#pwDialog::backdrop { background: rgba(5, 12, 25, .55); }
+  dialog#pwDialog h3 { margin: 0 0 4px; }
+  dialog#pwDialog input {
+    width: 100%; padding: 10px 12px; margin-top: 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface-2); font-size: 15px;
+  }
+  dialog#pwDialog input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .pw-error { color: var(--danger); font-size: 13px; margin: 8px 0 0; }
+  .btn-row.end { justify-content: flex-end; }
+  .lock-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">EA SPORTS FC · Individual tournament</p>
+        <h1>Fussgoal Winter Clash 2026</h1>
+        <p class="hero-meta" id="heroMeta"></p>
+      </div>
+      <div class="hero-actions">
+        <button class="icon-btn" id="themeBtn" title="Toggle light/dark theme">◐</button>
+        <button class="icon-btn" id="editBtn" title="Enter and edit match scores">✎ Edit scores</button>
+      </div>
+    </div>
+    <div class="progress">
+      <div class="progress-bar"><span id="progBar" style="width:0%"></span></div>
+      <div class="progress-label" id="progLabel"></div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+      <button role="tab" data-tab="groups" aria-selected="false">Groups</button>
+      <button role="tab" data-tab="knockout" aria-selected="false">Knockout</button>
+      <button role="tab" data-tab="rules" aria-selected="false">Rules</button>
+      <button role="tab" data-tab="setup" aria-selected="false">Setup &amp; Draw</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="editBanner" class="banner edit" hidden>🔓 Admin mode is on. Type scores into the boxes; standings and the bracket update when you leave a box. Click “Done editing” to lock again.</div>
+  <section id="tab-overview"></section>
+  <section id="tab-groups" hidden></section>
+  <section id="tab-knockout" hidden></section>
+  <section id="tab-rules" hidden></section>
+  <section id="tab-setup" hidden></section>
+</main>
+
+<footer>Data is saved in this browser. Use Export on the Setup &amp; Draw tab to back it up or move it to another device.</footer>
+
+<dialog id="pwDialog" aria-labelledby="pwTitle">
+  <form id="pwForm">
+    <h3 id="pwTitle">Admin password</h3>
+    <p class="muted small" style="margin:0">Enter the password to edit scores and change the setup.</p>
+    <input type="password" id="pwInput" autocomplete="current-password" aria-label="Password" required>
+    <p class="pw-error" id="pwError" hidden></p>
+    <div class="btn-row end">
+      <button type="button" class="btn" id="pwCancel">Cancel</button>
+      <button type="submit" class="btn primary">Unlock</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const KEY = 'fussgoal-winter-clash-2026-v2';
+  // The admin password is read at unlock time from PASS=... in the .env file next to this page.
+  const ENV_FILE = '.env';
+  const UNLOCK_KEY = KEY + ':unlocked';
+  const LIMITS = { players: [2, 128], groups: [1, 32] };
+  const DEFAULT_SETTINGS = { players: 8, groups: 2, minSize: 4, maxSize: 4, rr: 2, qualify: 2, legs: 2 };
+
+  // ---------- state ----------
+  // Edit mode = unlocked admin mode. Stays unlocked for this browser tab session until "Done editing".
+  let editMode = false;
+  try { editMode = sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) {}
+  let cache = null;
+  let state = load();
+
+  function makeNames(old, n) { return Array.from({ length: n }, (_, i) => old[i] != null ? old[i] : `Player ${i + 1}`); }
+  function defaultState() {
+    const settings = { ...DEFAULT_SETTINGS };
+    return { settings, players: makeNames([], settings.players), groups: null, scores: {}, pens: {},
+             overrides: {}, custom: [], customSeq: 0, roundLegs: {} };
+  }
+  function fillDefaults(s) {
+    s.overrides = s.overrides || {};
+    s.custom = Array.isArray(s.custom) ? s.custom : [];
+    s.customSeq = s.customSeq || 0;
+    s.roundLegs = s.roundLegs || {};
+    return s;
+  }
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if (isValidState(s)) return fillDefaults(s);
+    } catch (e) {}
+    return defaultState();
+  }
+  function isValidState(s) {
+    return s && s.settings && Array.isArray(s.players) && s.players.length === s.settings.players &&
+      validate(s.settings).length === 0 && (s.groups === null || Array.isArray(s.groups)) &&
+      typeof s.scores === 'object' && typeof s.pens === 'object';
+  }
+  function save() {
+    cache = null;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // ---------- validation ----------
+  function validate(s) {
+    const e = [];
+    const n = s.players, G = s.groups;
+    const int = v => Number.isInteger(v);
+    if (!int(n) || n < LIMITS.players[0] || n > LIMITS.players[1]) e.push(`Number of players must be between ${LIMITS.players[0]} and ${LIMITS.players[1]}.`);
+    if (!int(G) || G < LIMITS.groups[0] || G > LIMITS.groups[1]) e.push(`Number of groups must be between ${LIMITS.groups[0]} and ${LIMITS.groups[1]}.`);
+    if (!int(s.minSize) || s.minSize < 2) e.push('Minimum players per group must be at least 2.');
+    if (!int(s.maxSize) || s.maxSize < s.minSize) e.push('Maximum players per group must be at least the minimum.');
+    if (![1, 2].includes(s.rr)) e.push('Choose a group format.');
+    if (![1, 2].includes(s.legs)) e.push('Choose a knockout format.');
+    if (e.length) return e;
+    if (n < G * s.minSize) e.push(`${G} groups with at least ${s.minSize} players each needs ${G * s.minSize} players, but there are ${n}. Add players, use fewer groups or lower the minimum.`);
+    if (n > G * s.maxSize) e.push(`${G} groups with at most ${s.maxSize} players each fits only ${G * s.maxSize} players, but there are ${n}. Remove players, add groups or raise the maximum.`);
+    const smallest = Math.floor(n / G);
+    if (!int(s.qualify) || s.qualify < 0 || s.qualify > smallest) e.push(`Qualifiers per group must be between 0 and ${smallest} (the size of the smallest group).`);
+    else if (G > 1 && G * s.qualify < 2) e.push('With more than one group, at least 2 players in total must qualify for the knockout.');
+    return e;
+  }
+
+  // ---------- helpers ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const name = i => { if (i == null) return null; const v = String(state.players[i] || '').trim(); return v || `Player ${i + 1}`; };
+  const gl = i => i < 26 ? String.fromCharCode(65 + i) : `${i + 1}`;
+  const ord = n => n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th');
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  // A stored score only counts if it was entered for the same two players (protects against stale knockout data).
+  function played(id, home, away) {
+    const s = state.scores[id];
+    return !!s && Number.isInteger(s.h) && Number.isInteger(s.a) && s.home === home && s.away === away;
+  }
+  const sc = id => state.scores[id] || {};
+
+  function groupSizes(n, G) {
+    const base = Math.floor(n / G), extra = n % G;
+    return Array.from({ length: G }, (_, i) => base + (i < extra ? 1 : 0));
+  }
+
+  // Circle-method round robin. Odd groups get a bye each round.
+  function rrRounds(ids) {
+    const t = [...ids];
+    if (t.length % 2) t.push(null);
+    const n = t.length, rounds = [];
+    for (let r = 0; r < n - 1; r++) {
+      const pairs = [];
+      for (let i = 0; i < n / 2; i++) {
+        const x = t[i], y = t[n - 1 - i];
+        if (x != null && y != null) pairs.push(i === 0 && r % 2 ? [y, x] : [x, y]);
+      }
+      rounds.push(pairs);
+      t.splice(1, 0, t.pop());
+    }
+    return rounds;
+  }
+
+  function groupMatches(gi) {
+    const c = memo();
+    if (c.gm[gi]) return c.gm[gi];
+    const first = rrRounds(state.groups[gi]);
+    const out = [];
+    first.forEach((round, r) => round.forEach(([h, a], m) => out.push({ id: `G${gi}-${r + 1}-${m}`, round: r + 1, home: h, away: a })));
+    if (state.settings.rr === 2) {
+      const R = first.length;
+      first.forEach((round, r) => round.forEach(([h, a], m) => out.push({ id: `G${gi}-${r + 1 + R}-${m}`, round: r + 1 + R, home: a, away: h })));
+    }
+    return (c.gm[gi] = out);
+  }
+
+  function memo() { return cache || (cache = { gm: {}, st: {}, br: null, ct: null }); }
+
+  function standings(gi) {
+    const c = memo();
+    if (c.st[gi]) return c.st[gi];
+    const rows = {};
+    state.groups[gi].forEach(p => rows[p] = { p, P: 0, W: 0, D: 0, L: 0, GF: 0, GA: 0, Pts: 0 });
+    const ms = groupMatches(gi);
+    let done = 0;
+    ms.forEach(m => {
+      if (!played(m.id, m.home, m.away)) return;
+      done++;
+      const { h, a } = sc(m.id);
+      const H = rows[m.home], A = rows[m.away];
+      H.P++; A.P++; H.GF += h; H.GA += a; A.GF += a; A.GA += h;
+      if (h > a) { H.W++; A.L++; H.Pts += 3; }
+      else if (h < a) { A.W++; H.L++; A.Pts += 3; }
+      else { H.D++; A.D++; H.Pts++; A.Pts++; }
+    });
+    const list = Object.values(rows).map(r => ({ ...r, GD: r.GF - r.GA }));
+    const h2h = (x, y) => {
+      let px = 0, py = 0;
+      ms.forEach(m => {
+        if (!played(m.id, m.home, m.away)) return;
+        if (!((m.home === x && m.away === y) || (m.home === y && m.away === x))) return;
+        const { h, a } = sc(m.id);
+        const xs = m.home === x ? h : a, ys = m.home === x ? a : h;
+        if (xs > ys) px += 3; else if (xs < ys) py += 3; else { px++; py++; }
+      });
+      return py - px;
+    };
+    list.sort((x, y) => y.Pts - x.Pts || y.GD - x.GD || y.GF - x.GF || h2h(x.p, y.p) || name(x.p).localeCompare(name(y.p)));
+    return (c.st[gi] = { rows: list, complete: done === ms.length, done, total: ms.length });
+  }
+
+  // ---------- knockout ----------
+  // Standard bracket order so seed 1 and seed 2 can only meet in the final.
+  function seedOrder(P) {
+    let o = [1];
+    while (o.length < P) { const m = o.length * 2 + 1; o = o.flatMap(x => [x, m - x]); }
+    return o;
+  }
+  const roundName = count => count === 1 ? 'Final' : count === 2 ? 'Semi-finals' : count === 4 ? 'Quarter-finals' : `Round of ${count * 2}`;
+  const tieName = (count, i) => count === 1 ? 'Final' : count === 2 ? `Semi-final ${i + 1}` : count === 4 ? `Quarter-final ${i + 1}` : `Round of ${count * 2} · Tie ${i + 1}`;
+  const tieShort = (count, i) => count === 1 ? 'Final' : count === 2 ? `SF${i + 1}` : count === 4 ? `QF${i + 1}` : `R${count * 2} tie ${i + 1}`;
+
+  function bracket() {
+    const c = memo();
+    if (c.br) return c.br;
+    const G = state.groups.length, q = state.settings.qualify, Q = G * q;
+    const br = { rounds: [], Q, P: 0, byes: 0 };
+    if (Q < 2) return (c.br = br);
+    let P = 1; while (P < Q) P *= 2;
+    br.P = P; br.byes = P - Q;
+    // Seeds: all group winners first (A1, B1, …), then all runners-up, and so on.
+    const seeds = [];
+    for (let r = 0; r < q; r++) for (let g = 0; g < G; g++) seeds.push({ g, r });
+    const entrant = k => {
+      if (k > Q) return { bye: true };
+      const { g, r } = seeds[k - 1];
+      const st = standings(g);
+      return { p: st.complete ? st.rows[r].p : null, label: `Group ${gl(g)} – ${ord(r + 1)}` };
+    };
+    const fromTie = t => t.walkover ? { p: t.winner, label: (t.A.bye ? t.B : t.A).label } : { p: t.winner, label: `Winner ${t.short}` };
+    // Manual override from admin mode replaces the automatic source for that side of the tie
+    // (a fixed player, a group position, or the winner of a custom match).
+    const withOverride = (tid, side, E) => {
+      if (E.bye) return E;
+      const src = normSrc(((state.overrides || {})[tid] || {})[side]);
+      const r = resolveSrc(src);
+      if (!r) return { ...E, autoP: E.p, manual: false };
+      return { ...E, autoP: E.p, p: r.p, manual: true, src, label: src.t === 'p' ? E.label : r.label };
+    };
+    const order = seedOrder(P);
+    const nR = Math.log2(P);
+    let prev = null;
+    for (let r = 0; r < nR; r++) {
+      const count = P >> (r + 1), ties = [];
+      for (let i = 0; i < count; i++) {
+        const tid = `K${r}-${i}`;
+        const A = withOverride(tid, 'A', r === 0 ? entrant(order[2 * i]) : fromTie(prev[2 * i]));
+        const B = withOverride(tid, 'B', r === 0 ? entrant(order[2 * i + 1]) : fromTie(prev[2 * i + 1]));
+        ties.push(makeTie({ id: tid, name: tieName(count, i), short: tieShort(count, i), A, B, legs: roundLegs(count), isFinal: r === nR - 1 }));
+      }
+      br.rounds.push({ name: roundName(count), count, ties });
+      prev = ties;
+    }
+    return (c.br = br);
+  }
+
+  // Legs per knockout round, keyed by number of ties in the round (1 = final, 2 = semis, …).
+  // Falls back to the Setup default; the final defaults to a single match.
+  function roundLegs(count) {
+    const v = (state.roundLegs || {})[count];
+    return v === 1 || v === 2 ? v : (count === 1 ? 1 : state.settings.legs);
+  }
+  const legsLabel = n => n === 2 ? 'Two legs' : 'Single match';
+
+  // ---------- sources: where a knockout side's player comes from ----------
+  // { t:'p', v } fixed player · { t:'g', g, r } group position · { t:'w', id } winner of a custom match
+  const normSrc = v => Number.isInteger(v) ? { t: 'p', v } : (v && typeof v === 'object' && v.t ? v : null);
+  const srcKey = s => { s = normSrc(s); return !s ? '' : s.t === 'p' ? `p:${s.v}` : s.t === 'g' ? `g:${s.g}:${s.r}` : `w:${s.id}`; };
+  function parseSrc(k) {
+    const [t, a, b] = String(k || '').split(':');
+    if (t === 'p' && a !== '') return { t, v: +a };
+    if (t === 'g') return { t, g: +a, r: +b };
+    if (t === 'w' && a) return { t, id: a };
+    return null;
+  }
+  function resolveSrc(s, customs) {
+    s = normSrc(s);
+    if (!s) return null;
+    if (s.t === 'p') return s.v >= 0 && s.v < state.players.length ? { p: s.v, label: name(s.v) } : null;
+    if (s.t === 'g') {
+      const ids = state.groups && state.groups[s.g];
+      if (!ids || s.r < 0 || s.r >= ids.length) return null;
+      const st = standings(s.g);
+      return { p: st.complete ? st.rows[s.r].p : null, label: `Group ${gl(s.g)} – ${ord(s.r + 1)}` };
+    }
+    const ct = (customs || customTies()).find(x => x.id === s.id);
+    return ct ? { p: ct.winner, label: `Winner ${ct.name}` } : null;
+  }
+
+  // Custom matches (play-offs etc.). Each can only take winners from custom matches listed before it.
+  function customTies() {
+    const c = memo();
+    if (c.ct) return c.ct;
+    const out = [];
+    (state.custom || []).forEach(def => {
+      const side = s => resolveSrc(s, out) || { p: null, label: 'Not set' };
+      out.push(makeTie({ id: def.id, name: def.name, short: def.name, A: side(def.A), B: side(def.B), legs: def.legs, isFinal: false, custom: true }));
+    });
+    return (c.ct = out);
+  }
+
+  function makeTie({ id, name: tname, short, A, B, legs, isFinal, custom }) {
+    const t = { id, name: tname, short, A, B, isFinal, custom: !!custom, legCount: legs,
+                legs: [], winner: null, aggA: null, aggB: null, needsPens: false, walkover: false };
+    if (A.bye || B.bye) { t.walkover = true; t.winner = (A.bye ? B : A).p; return t; }
+    const a = A.p, b = B.p;
+    if (legs !== 2) {
+      t.legs = [{ id: t.id, home: a, away: b, homeLabel: A.label, awayLabel: B.label, tag: '' }];
+    } else {
+      // Higher seed (A) hosts the second leg.
+      t.legs = [
+        { id: `${t.id}-L1`, home: b, away: a, homeLabel: B.label, awayLabel: A.label, tag: 'Leg 1' },
+        { id: `${t.id}-L2`, home: a, away: b, homeLabel: A.label, awayLabel: B.label, tag: 'Leg 2' },
+      ];
+    }
+    if (a == null || b == null) return t;
+    const done = t.legs.filter(L => played(L.id, L.home, L.away));
+    if (done.length) {
+      t.aggA = 0; t.aggB = 0;
+      done.forEach(L => { const s = sc(L.id); if (L.home === a) { t.aggA += s.h; t.aggB += s.a; } else { t.aggA += s.a; t.aggB += s.h; } });
+    }
+    if (done.length === t.legs.length) {
+      if (t.aggA > t.aggB) t.winner = a;
+      else if (t.aggB > t.aggA) t.winner = b;
+      else {
+        t.needsPens = true;
+        const pw = state.pens[t.id];
+        if (pw && pw.a === a && pw.b === b && (pw.w === a || pw.w === b)) t.winner = pw.w;
+      }
+    }
+    return t;
+  }
+
+  function champion() {
+    if (!state.groups) return null;
+    const br = bracket();
+    if (br.rounds.length) return br.rounds[br.rounds.length - 1].ties[0].winner;
+    if (state.groups.length === 1) { const st = standings(0); return st.complete ? st.rows[0].p : null; }
+    return null;
+  }
+
+  function matchCounts() {
+    let total = 0, done = 0;
+    state.groups.forEach((_, gi) => groupMatches(gi).forEach(m => { total++; if (played(m.id, m.home, m.away)) done++; }));
+    const count = t => t.legs.forEach(L => { total++; if (played(L.id, L.home, L.away)) done++; });
+    customTies().forEach(count);
+    bracket().rounds.forEach(rd => rd.ties.forEach(count));
+    return { total, done };
+  }
+
+  // Plain-language description of a given settings object (used on Setup preview and in the hero).
+  function describe(s) {
+    const sizes = groupSizes(s.players, s.groups);
+    const big = Math.max(...sizes), small = Math.min(...sizes);
+    const nBig = sizes.filter(x => x === big).length;
+    const sizeText = big === small ? `${plural(s.groups, 'group')} of ${big}` : `${plural(nBig, 'group')} of ${big} and ${plural(s.groups - nBig, 'group')} of ${small}`;
+    const groupGames = sizes.reduce((sum, k) => sum + s.rr * k * (k - 1) / 2, 0);
+    const Q = s.groups * s.qualify;
+    let P = 1; while (P < Q) P *= 2;
+    let ko;
+    if (Q < 2) ko = 'No knockout. The group winner is the champion.';
+    else {
+      const firstCount = P / 2;
+      ko = `${Q} qualifiers go into a knockout starting at the ${roundName(firstCount).toLowerCase()}`;
+      if (P > Q) ko += ` (${plural(P - Q, 'bye')} for the top seeds)`;
+      ko += '.';
+    }
+    return { sizeText, groupGames, ko, Q };
+  }
+
+  // ---------- render pieces ----------
+  function scoreCell(m) {
+    const s = sc(m.id);
+    const ok = m.home != null && m.away != null;
+    const isPlayed = ok && played(m.id, m.home, m.away);
+    if (editMode && ok) {
+      const same = s.home === m.home && s.away === m.away;
+      const v = x => same && Number.isInteger(x) ? x : '';
+      const attrs = `data-id="${m.id}" data-home="${m.home}" data-away="${m.away}"`;
+      return `<div class="score">
+        <input type="number" inputmode="numeric" min="0" max="99" id="in-${m.id}-h" ${attrs} data-side="h" value="${v(s.h)}" aria-label="Home goals">
+        <span>–</span>
+        <input type="number" inputmode="numeric" min="0" max="99" id="in-${m.id}-a" ${attrs} data-side="a" value="${v(s.a)}" aria-label="Away goals">
+      </div>`;
+    }
+    return `<div class="score">${isPlayed ? `${s.h} – ${s.a}` : '<span class="pending">vs</span>'}</div>`;
+  }
+  function matchRow(m) {
+    const done = m.home != null && m.away != null && played(m.id, m.home, m.away);
+    const s = sc(m.id);
+    const hw = done && s.h > s.a ? 'w' : '', aw = done && s.a > s.h ? 'w' : '';
+    const hn = m.home != null ? esc(name(m.home)) : `<span class="placeholder">${esc(m.homeLabel || 'TBD')}</span>`;
+    const an = m.away != null ? esc(name(m.away)) : `<span class="placeholder">${esc(m.awayLabel || 'TBD')}</span>`;
+    return `<div class="match">
+      <div class="h ${hw}">${hn}</div>
+      ${scoreCell(m)}
+      <div class="a ${aw}">${an}${m.tag ? `<span class="tag">${m.tag}</span>` : ''}</div>
+    </div>`;
+  }
+  function pensControl(t) {
+    const a = t.A.p, b = t.B.p;
+    if (editMode) {
+      return `<div class="pens">Level. Penalty shoot-out winner:
+        <select data-pens="${t.id}" data-a="${a}" data-b="${b}">
+          <option value="">Select…</option>
+          <option value="${a}" ${t.winner === a ? 'selected' : ''}>${esc(name(a))}</option>
+          <option value="${b}" ${t.winner === b ? 'selected' : ''}>${esc(name(b))}</option>
+        </select></div>`;
+    }
+    return `<div class="pens">${t.winner != null ? `${esc(name(t.winner))} won on penalties` : 'Level. Awaiting the penalty shoot-out result.'}</div>`;
+  }
+
+  function noDraw() {
+    return `<div class="card" style="text-align:center">
+      <h2>No draw yet</h2>
+      <p class="muted">Set the number of players and groups, enter the player names, then run the random draw.</p>
+      <button class="btn primary" data-goto="setup">Go to Setup &amp; Draw</button>
+    </div>`;
+  }
+
+
+  function renderOverview() {
+    const el = document.getElementById('tab-overview');
+    if (!state.groups) { el.innerHTML = noDraw(); return; }
+    const q = state.settings.qualify;
+    const br = bracket();
+    const groupCard = (_, gi) => {
+      const st = standings(gi);
+      return `<div class="card">
+        <h3>Group ${gl(gi)} <span class="muted small" style="font-weight:400">· ${st.done}/${st.total} played</span></h3>
+        <ul class="glist">${st.rows.map((r, i) => `
+          <li class="${i < q ? 'q' : ''}">
+            <span class="pos">${i + 1}</span>
+            <span class="nm">${esc(name(r.p))}</span>
+            <span class="pts">${r.Pts} pts</span>
+            ${i < q && st.complete ? '<span class="ok" title="Qualified">✓</span>' : ''}
+          </li>`).join('')}
+        </ul></div>`;
+    };
+    const tieCard = t => {
+      if (t.walkover) {
+        const adv = t.A.bye ? t.B : t.A;
+        return `<div class="card ko"><div class="title">${t.name}</div>
+          <div class="side">${adv.p != null ? esc(name(adv.p)) : `<span class="placeholder">${esc(adv.label)}</span>`}</div>
+          <div class="note">Bye. Advances automatically.</div></div>`;
+      }
+      const cls = p => t.winner == null || p == null ? '' : (t.winner === p ? 'win' : 'lose');
+      const line = (E, agg) => `<div class="side ${cls(E.p)}">
+          ${E.p != null ? esc(name(E.p)) : `<span class="placeholder">${esc(E.label)}</span>`}
+          ${agg != null ? `<span class="agg">${agg}</span>` : ''}
+        </div>`;
+      const known = t.A.p != null && t.B.p != null;
+      const single = t.legs.length === 1;
+      let note = t.isFinal && single ? 'Neutral venue' : single ? 'Single match' : 'Aggregate score';
+      if (known && t.winner != null) note = `${esc(name(t.winner))} ${t.isFinal ? 'wins' : 'advances'}${t.needsPens ? ' on penalties' : ''}`;
+      else if (known && !single) note = `Aggregate · ${t.legs.filter(L => played(L.id, L.home, L.away)).length}/2 legs played`;
+      return `<div class="card ko">
+        <div class="title">${t.name}</div>
+        ${line(t.A, t.aggA)}<div class="vs">VS</div>${line(t.B, t.aggB)}
+        <div class="note">${note}</div>
+      </div>`;
+    };
+    const champ = champion();
+    let html = `<p class="stage-label">Group stage · ${state.settings.rr === 2 ? 'Home &amp; away' : 'Single round robin'}</p>
+      <div class="grid">${state.groups.map(groupCard).join('')}</div>`;
+    const cts = customTies();
+    if (cts.length) {
+      html += `<div class="arrow">↓</div><p class="stage-label">Custom matches</p>
+        <div class="grid">${cts.map(tieCard).join('')}</div>`;
+    }
+    br.rounds.forEach(rd => {
+      html += `<div class="arrow">↓</div><p class="stage-label">${rd.name} · ${legsLabel(roundLegs(rd.count))}</p>
+        <div class="grid">${rd.ties.map(tieCard).join('')}</div>`;
+    });
+    html += `<div class="arrow">↓</div>
+      <div class="champion">
+        <div class="trophy">🏆</div>
+        <div class="label">Winter Clash Champion</div>
+        <div class="name">${champ != null ? esc(name(champ)) : '<span class="placeholder" style="font-weight:500;font-size:18px">To be decided</span>'}</div>
+      </div>`;
+    el.innerHTML = html;
+  }
+
+  function renderGroups() {
+    const el = document.getElementById('tab-groups');
+    if (!state.groups) { el.innerHTML = noDraw(); return; }
+    const q = state.settings.qualify;
+    const hasKO = bracket().rounds.length > 0;
+    el.innerHTML = state.groups.map((_, gi) => {
+      const st = standings(gi);
+      const ms = groupMatches(gi);
+      const nRounds = ms.reduce((mx, m) => Math.max(mx, m.round), 0);
+      const half = state.settings.rr === 2 ? nRounds / 2 : Infinity;
+      let rounds = '';
+      for (let r = 1; r <= nRounds; r++) {
+        rounds += `<div class="round">
+          <p class="round-title">Matchday ${r}${r === half + 1 ? ' · Reverse fixtures' : ''}</p>
+          ${ms.filter(m => m.round === r).map(matchRow).join('')}
+        </div>`;
+      }
+      const legend = hasKO ? `Top ${q} qualify for the knockout` : (state.groups.length === 1 ? 'The group winner is the champion' : '');
+      return `<div class="card" style="margin-bottom:18px">
+        <h2>Group ${gl(gi)}</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>#</th><th class="player">Player</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead>
+          <tbody>${st.rows.map((r, i) => `
+            <tr class="${i < (hasKO ? q : 1) ? 'q' : ''}">
+              <td>${i + 1}</td><td class="player">${esc(name(r.p))}</td>
+              <td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td>
+              <td>${r.GF}</td><td>${r.GA}</td><td>${r.GD > 0 ? '+' : ''}${r.GD}</td><td class="pts">${r.Pts}</td>
+            </tr>`).join('')}
+          </tbody></table></div>
+        <div class="legend">${legend}${st.complete ? ' · Group complete ✓' : ` · ${st.done}/${st.total} matches played`}${st.rows.length % 2 ? ' · Odd group size: one player rests each matchday' : ''}</div>
+        ${rounds}
+      </div>`;
+    }).join('');
+  }
+
+  function renderKnockout() {
+    const el = document.getElementById('tab-knockout');
+    if (!state.groups) { el.innerHTML = noDraw(); return; }
+    const br = bracket(), cts = customTies(), champ = champion();
+    let html = '';
+
+    if (editMode || cts.length) {
+      html += `<div class="ko-round">
+        <p class="stage-label">Custom matches</p>
+        ${editMode ? customForm() : ''}
+        ${cts.length ? `<div class="grid">${cts.map((t, i) => koCard(t, champ, () => customPickers(state.custom[i], i))).join('')}</div>` : ''}
+      </div>`;
+    }
+
+    if (!br.rounds.length) {
+      html += `<div class="card" style="text-align:center"><h2>No knockout stage</h2>
+        <p class="muted">With the current setup the group winner is the champion. Set "Qualifiers per group" on the Setup tab to add a knockout.</p></div>`;
+    } else {
+      html += br.rounds.map(rd => {
+        const legs = roundLegs(rd.count);
+        const fmt = editMode
+          ? `<select class="legs-sel" data-rlegs="${rd.count}" aria-label="${rd.name} format">
+               <option value="1" ${legs === 1 ? 'selected' : ''}>Single match</option>
+               <option value="2" ${legs === 2 ? 'selected' : ''}>Two legs</option>
+             </select>`
+          : legsLabel(legs);
+        return `<div class="ko-round">
+          <p class="stage-label">${rd.name} · ${fmt}${rd.count === 1 && legs === 1 ? ' · Neutral venue' : ''}</p>
+          <div class="grid">${rd.ties.map(t => koCard(t, champ, () => sidePickers(t))).join('')}</div>
+        </div>`;
+      }).join('');
+    }
+    el.innerHTML = html;
+  }
+
+  function koCard(t, champ, pickers) {
+    if (t.walkover) {
+      const adv = t.A.bye ? t.B : t.A;
+      return `<div class="card"><h3>${esc(t.name)}</h3><p class="muted small" style="margin:0">${adv.p != null ? esc(name(adv.p)) : esc(adv.label)} has a bye and advances automatically.</p></div>`;
+    }
+    const locked = t.A.p == null || t.B.p == null;
+    const agg = t.legs.length > 1 && t.aggA != null
+      ? `<p class="small" style="text-align:center;margin:8px 0 0"><strong>Aggregate:</strong> ${esc(name(t.A.p))} ${t.aggA} – ${t.aggB} ${esc(name(t.B.p))}${t.winner != null ? ` · <strong>${esc(name(t.winner))}</strong> advances` : ''}</p>` : '';
+    const single = t.legs.length === 1;
+    const result = t.custom && t.winner != null && (single || t.aggA == null)
+      ? `<p class="small" style="text-align:center;margin:8px 0 0"><strong>${esc(name(t.winner))}</strong> wins${t.needsPens ? ' on penalties' : ''}</p>` : '';
+    const anyManual = t.A.manual || t.B.manual;
+    const head = t.custom && editMode
+      ? `<div class="card-head"><h3>${esc(t.name)}</h3><button class="btn danger small-btn" data-cdel="${t.id}">Delete</button></div>`
+      : `<h3>${esc(t.name)}</h3>`;
+    const sub = t.custom
+      ? `${esc(t.A.label)} vs ${esc(t.B.label)} · ${legsLabel(t.legCount)}`
+      : `${esc(t.A.label)} vs ${esc(t.B.label)}${locked ? ` · ${editMode ? 'Pick players below or wait' : 'Unlocks'} when both sides are known` : ''}`;
+    return `<div class="card">
+      ${head}
+      <p class="sub" style="margin-top:-4px">${sub}</p>
+      ${editMode ? pickers() : (anyManual && !t.custom ? '<p class="manual-note">✎ Players set manually</p>' : '')}
+      ${t.legs.map(matchRow).join('')}
+      ${agg}${result}
+      ${t.needsPens ? pensControl(t) : ''}
+      ${t.isFinal && champ != null ? `<div class="champion"><div class="trophy">🏆</div><div class="label">Champion</div><div class="name">${esc(name(champ))}</div></div>` : ''}
+    </div>`;
+  }
+
+  // Options for "where does this side come from": custom-match winners, group positions, players.
+  function srcOptions(sel, customs) {
+    const o = (k, text) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(text)}</option>`;
+    let h = '';
+    if (customs.length) h += `<optgroup label="Winner of custom match">${customs.map(c => o(`w:${c.id}`, `Winner · ${c.name}`)).join('')}</optgroup>`;
+    h += `<optgroup label="Group position">${state.groups.map((ids, g) => ids.map((_, r) => o(`g:${g}:${r}`, `Group ${gl(g)} – ${ord(r + 1)}`)).join('')).join('')}</optgroup>`;
+    h += `<optgroup label="Player">${state.players.map((_, i) => o(`p:${i}`, name(i))).join('')}</optgroup>`;
+    return h;
+  }
+
+  // Admin-only dropdowns to replace the automatic player on either side of a bracket tie.
+  function sidePickers(t) {
+    const picker = (E, side) => `<label>${esc(E.manual ? (side === 'A' ? 'Side 1' : 'Side 2') : E.label)}
+      <select data-ov="${t.id}" data-ovside="${side}" class="${E.manual ? 'manual' : ''}" aria-label="${esc(t.name)} side ${side === 'A' ? 1 : 2}">
+        <option value="" ${E.manual ? '' : 'selected'}>Auto${E.autoP != null ? ` · ${esc(name(E.autoP))}` : ' · from bracket'}</option>
+        ${srcOptions(E.manual ? srcKey(E.src) : '', state.custom || [])}
+      </select></label>`;
+    return `<div class="ov-row">${picker(t.A, 'A')}${picker(t.B, 'B')}</div>`;
+  }
+
+  // Admin-only editor for an existing custom match.
+  function customPickers(def, idx) {
+    const earlier = state.custom.slice(0, idx);
+    const side = s => `<label>${s === 'A' ? 'Side 1' : 'Side 2'}
+      <select data-csrc="${def.id}" data-cside="${s}">
+        <option value="" ${def[s] ? '' : 'selected'}>Choose…</option>
+        ${srcOptions(srcKey(def[s]), earlier)}
+      </select></label>`;
+    return `<div class="ov-row">
+      <label>Match name<input type="text" maxlength="40" id="cn-${def.id}" data-cname="${def.id}" value="${esc(def.name)}"></label>
+      <label>Format<select data-clegs="${def.id}">
+        <option value="1" ${def.legs !== 2 ? 'selected' : ''}>Single match</option>
+        <option value="2" ${def.legs === 2 ? 'selected' : ''}>Two legs</option>
+      </select></label>
+      ${side('A')}${side('B')}
+    </div>`;
+  }
+
+  function customForm() {
+    const list = state.custom || [];
+    return `<div class="card" style="margin-bottom:14px">
+      <h3>Add a custom match</h3>
+      <p class="sub" style="margin-top:-4px">For play-offs or extra knockout games. Afterwards, pick “Winner · match name” in a semi-final or final dropdown below and the winner moves on automatically.</p>
+      <div class="ov-row">
+        <label>Match name<input type="text" id="cfName" maxlength="40" value="Play-off ${list.length + 1}"></label>
+        <label>Format<select id="cfLegs"><option value="1">Single match</option><option value="2">Two legs</option></select></label>
+        <label>Side 1<select id="cfA"><option value="">Choose…</option>${srcOptions('', list)}</select></label>
+        <label>Side 2<select id="cfB"><option value="">Choose…</option>${srcOptions('', list)}</select></label>
+      </div>
+      <div class="btn-row" style="margin-top:4px"><button class="btn primary" id="addCustomBtn">Add match</button></div>
+    </div>`;
+  }
+  function findTie(id) {
+    for (const rd of bracket().rounds) for (const t of rd.ties) if (t.id === id) return t;
+    return null;
+  }
+
+  function renderRules() {
+    const s = state.settings;
+    const d = describe(s);
+    const hasKO = d.Q >= 2;
+    const settings = [
+      ['Tournament name', 'Fussgoal Winter Clash 2026'],
+      ['Game', 'EA SPORTS FC'],
+      ['Participant type', 'Individual'],
+      ['Players', String(s.players)],
+      ['Groups', `${d.sizeText}`],
+      ['Players per group', `Min ${s.minSize} · Max ${s.maxSize}`],
+      ['Group allocation', 'Random draw'],
+      ['Group format', s.rr === 2 ? 'Double round robin' : 'Single round robin'],
+      ['Win / Draw / Loss', '3 / 1 / 0 points'],
+      ['Qualification', hasKO ? `Top ${s.qualify} from each group` : 'None (league only)'],
+      ['Knockout format', !hasKO ? '—' : state.groups
+        ? bracket().rounds.filter(rd => rd.count > 1).map(rd => `${rd.name}: ${legsLabel(roundLegs(rd.count))}`).join(' · ') || '—'
+        : legsLabel(s.legs)],
+      ['Knockout scoring', hasKO ? 'Aggregate goals over two legs; level ties go to penalties' : '—'],
+      ['Final', hasKO ? legsLabel(roundLegs(1)) : '—'],
+      ['Custom matches', (state.custom || []).length ? (state.custom || []).map(c => c.name).join(', ') : 'None'],
+      ['Half duration', '6 minutes'],
+      ['Third-place match', 'Disabled'],
+    ];
+    document.getElementById('tab-rules').innerHTML = `
+      <div class="card" style="margin-bottom:18px">
+        <h2>Tournament settings</h2>
+        <dl class="settings">${settings.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      </div>
+      <div class="card">
+        <h2>How it works</h2>
+        <ol class="rules">
+          <li>The ${s.players} players are split into ${plural(s.groups, 'group')} by random draw (${d.sizeText}).</li>
+          <li>Each player meets every other player in their group ${s.rr === 2 ? 'twice, once at home and once away' : 'once'}.</li>
+          <li>A win earns 3 points, a draw 1 point and a loss 0 points.</li>
+          <li>Group ties are separated by goal difference, then goals scored, then head-to-head points.</li>
+          ${hasKO ? `
+          <li>The top ${s.qualify} in each group qualify (${d.Q} players). Group winners are seeded first, then runners-up, and so on. Top seeds are kept apart until the late rounds${describe(s).ko.includes('bye') ? ', and the highest seeds receive byes' : ''}.</li>
+          <li>Each knockout round is either a single match or two legs. In two-legged ties the lower seed hosts the first leg and the higher aggregate score goes through. If a tie is level, a penalty shoot-out decides it.</li>
+          <li>The final is ${roundLegs(1) === 2 ? 'played over two legs' : 'a single match at a neutral venue'}. If it ends level, a penalty shoot-out decides the champion.</li>
+          <li>The organisers may add custom matches (such as play-offs). The winner of a custom match can be placed into a knockout round.</li>` : `
+          <li>There is no knockout stage. The player who finishes top of the group is the champion.</li>`}
+          <li>Every match is played with 6-minute halves. There is no third-place match.</li>
+        </ol>
+      </div>`;
+  }
+
+  function renderSetup() {
+    const s = state.settings, g = state.groups;
+    const dis = editMode ? '' : 'disabled';
+    const num = (id, label, val, min, max, hint) =>
+      `<label>${label}<input type="number" id="${id}" min="${min}" max="${max}" step="1" value="${val}" ${dis}>${hint ? `<span class="hint">${hint}</span>` : ''}</label>`;
+    document.getElementById('tab-setup').innerHTML = `
+      ${editMode ? '' : `<div class="banner lock-note"><span>🔒 Setup is locked. Unlock with the admin password to change the format, players or draw.</span>
+        <button class="btn primary" id="unlockBtn">Unlock</button></div>`}
+      <div class="card" style="margin-bottom:18px">
+        <h2>Tournament format</h2>
+        <p class="sub">Choose any number of players and groups. Players are spread as evenly as possible, so group sizes differ by at most one.</p>
+        <div class="form-grid" id="settingsForm">
+          ${num('setPlayers', 'Number of players', s.players, LIMITS.players[0], LIMITS.players[1], `${LIMITS.players[0]}–${LIMITS.players[1]}`)}
+          ${num('setGroups', 'Number of groups', s.groups, LIMITS.groups[0], LIMITS.groups[1], '1 group = a single league')}
+          ${num('setMin', 'Minimum players per group', s.minSize, 2, LIMITS.players[1])}
+          ${num('setMax', 'Maximum players per group', s.maxSize, 2, LIMITS.players[1])}
+          <label>Group format
+            <select id="setRR" ${dis}>
+              <option value="2" ${s.rr === 2 ? 'selected' : ''}>Double round robin (home &amp; away)</option>
+              <option value="1" ${s.rr === 1 ? 'selected' : ''}>Single round robin</option>
+            </select></label>
+          ${num('setQualify', 'Qualifiers per group', s.qualify, 0, LIMITS.players[1], '0 = no knockout (1 group only)')}
+          <label>Knockout format
+            <select id="setLegs" ${dis}>
+              <option value="2" ${s.legs === 2 ? 'selected' : ''}>Home &amp; away (aggregate)</option>
+              <option value="1" ${s.legs === 1 ? 'selected' : ''}>Single match</option>
+            </select><span class="hint">The final is always a single match</span></label>
+        </div>
+        <div id="settingsPreview"></div>
+        <div class="btn-row">
+          <button class="btn primary" id="saveSettingsBtn" ${dis}>Save format</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h2>Players</h2>
+        <p class="sub">You can rename players at any time, even after the draw. Results are kept.</p>
+        <div class="form-grid">
+          ${state.players.map((p, i) => `<label>Player ${i + 1}<input type="text" maxlength="40" data-player="${i}" id="pl-${i}" value="${esc(p)}" ${dis}></label>`).join('')}
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="drawBtn" ${dis}>${g ? 'Redo random draw' : 'Run random draw'}</button>
+        </div>
+      </div>
+
+      ${g ? `<div class="card" style="margin-bottom:18px">
+        <h2>Draw result</h2>
+        <div class="grid">${g.map((ids, gi) => `<div><h3>Group ${gl(gi)}</h3><ul class="glist">${ids.map((p, i) => `<li><span class="pos">${i + 1}</span><span class="nm">${esc(name(p))}</span></li>`).join('')}</ul></div>`).join('')}</div>
+      </div>` : ''}
+
+      <div class="card">
+        <h2>Data</h2>
+        <p class="sub">Everything is stored in this browser only. Export a backup file to share results or move them to another device.</p>
+        <div class="btn-row">
+          <button class="btn" id="exportBtn">Export JSON</button>
+          <button class="btn" id="importBtn" ${dis}>Import JSON</button>
+          <button class="btn danger" id="resetBtn" ${dis}>Reset tournament</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+      </div>`;
+    updatePreview();
+  }
+
+  function readForm() {
+    const v = id => { const x = document.getElementById(id).value.trim(); return x === '' ? NaN : Number(x); };
+    return {
+      players: v('setPlayers'), groups: v('setGroups'), minSize: v('setMin'), maxSize: v('setMax'),
+      rr: v('setRR'), qualify: v('setQualify'), legs: v('setLegs'),
+    };
+  }
+  function updatePreview() {
+    const box = document.getElementById('settingsPreview');
+    if (!box) return;
+    const s = readForm();
+    const errs = validate(s);
+    const btn = document.getElementById('saveSettingsBtn');
+    if (errs.length) {
+      box.innerHTML = `<div class="errors"><ul>${errs.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`;
+      btn.disabled = true;
+      return;
+    }
+    btn.disabled = !editMode;
+    const d = describe(s);
+    box.innerHTML = `<div class="summary"><ul>
+      <li>${d.sizeText}</li>
+      <li>${d.groupGames} group matches in total</li>
+      <li>${d.ko}</li>
+    </ul></div>`;
+  }
+
+  function renderHeader() {
+    const s = state.settings;
+    const d = describe(s);
+    document.getElementById('heroMeta').textContent =
+      `${s.players} players · ${plural(s.groups, 'group')} · ${s.rr === 2 ? 'Home & away' : 'Single'} round robin · ${d.Q >= 2 ? `${d.Q}-player knockout` : 'League format'} · 6-minute halves`;
+    const champ = champion();
+    let pct = 0, label = 'Awaiting the group draw';
+    if (state.groups) {
+      const { total, done } = matchCounts();
+      pct = total ? (done / total) * 100 : 0;
+      label = champ != null ? `Tournament complete · Champion: ${name(champ)}` : `${done} of ${total} matches played`;
+    }
+    document.getElementById('progBar').style.width = `${pct}%`;
+    document.getElementById('progLabel').textContent = label;
+    const eb = document.getElementById('editBtn');
+    eb.classList.toggle('on', editMode);
+    eb.textContent = editMode ? '✓ Done editing' : '✎ Edit scores';
+    document.getElementById('editBanner').hidden = !editMode;
+  }
+
+  function render() {
+    cache = null;
+    const focusId = document.activeElement && document.activeElement.id;
+    renderOverview(); renderGroups(); renderKnockout(); renderRules(); renderSetup(); renderHeader();
+    if (focusId) { const f = document.getElementById(focusId); if (f) f.focus(); }
+  }
+
+  // ---------- actions ----------
+  // ---------- password ----------
+  // Reads PASS from .env on every unlock attempt, so edits to .env apply without touching this page.
+  async function readEnvPassword() {
+    let res;
+    try {
+      res = await fetch(ENV_FILE, { cache: 'no-store' });
+    } catch (e) {
+      throw new Error(location.protocol === 'file:'
+        ? 'The browser cannot read .env when the page is opened as a file. Open it through a local web server, for example: python -m http.server'
+        : 'Could not load the .env file.');
+    }
+    if (!res.ok) throw new Error(`Could not load the .env file (HTTP ${res.status}).`);
+    const text = await res.text();
+    const m = text.match(/^\s*(?:export\s+)?PASS\s*=\s*(.*?)\s*$/m);
+    let pass = m ? m[1].replace(/^(['"])(.*)\1$/, '$2') : '';
+    // Fallback: a .env holding just the password on one line (no "PASS=").
+    if (!pass) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+      if (lines.length === 1 && !lines[0].includes('=')) pass = lines[0];
+    }
+    if (!pass) throw new Error('No password set. Add a line like PASS=yourpassword to .env.');
+    return pass;
+  }
+  function askPassword() {
+    const err = document.getElementById('pwError');
+    const input = document.getElementById('pwInput');
+    input.value = '';
+    err.hidden = true;
+    document.getElementById('pwDialog').showModal();
+    input.focus();
+  }
+  async function submitPassword(e) {
+    e.preventDefault();
+    const err = document.getElementById('pwError');
+    const input = document.getElementById('pwInput');
+    const showErr = msg => { err.textContent = msg; err.hidden = false; input.select(); };
+    let pass;
+    try { pass = await readEnvPassword(); } catch (ex) { return showErr(ex.message); }
+    if (input.value !== pass) return showErr('Wrong password.');
+    document.getElementById('pwDialog').close();
+    editMode = true;
+    try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {}
+    render();
+  }
+  function lock() {
+    editMode = false;
+    try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {}
+    render();
+  }
+
+  function doDraw() {
+    if (!editMode) return;
+    if (state.groups && !confirm('Redo the draw? This clears all match results.')) return;
+    const n = state.settings.players;
+    const idx = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    const sizes = groupSizes(n, state.settings.groups);
+    let k = 0;
+    state.groups = sizes.map(sz => idx.slice(k, k += sz));
+    state.scores = {}; state.pens = {}; state.overrides = {}; state.custom = [];
+    save(); render();
+  }
+
+  function saveSettings() {
+    if (!editMode) return;
+    const next = readForm();
+    if (validate(next).length) return;
+    const cur = state.settings;
+    const structural = ['players', 'groups', 'minSize', 'maxSize', 'rr'].some(k => next[k] !== cur[k]);
+    if (structural && state.groups) {
+      if (!confirm('Changing players, groups, group sizes or group format needs a new draw. All match results will be cleared. Continue?')) return;
+      state.groups = null; state.scores = {}; state.pens = {}; state.custom = [];
+    }
+    // A different number of qualifiers reshapes the bracket, so manual picks no longer line up.
+    if (structural || next.qualify !== cur.qualify) state.overrides = {};
+    state.settings = next;
+    state.players = makeNames(state.players, next.players);
+    save(); render();
+    flash('saveSettingsBtn', 'Saved ✓');
+  }
+
+  function addCustom() {
+    if (!editMode || !state.groups) return;
+    const nm = document.getElementById('cfName').value.trim().slice(0, 40);
+    const A = parseSrc(document.getElementById('cfA').value);
+    const B = parseSrc(document.getElementById('cfB').value);
+    if (!nm) return alert('Give the match a name.');
+    if (!A || !B) return alert('Choose both sides of the match.');
+    if (srcKey(A) === srcKey(B)) return alert('Both sides of a match cannot be the same.');
+    if (state.custom.some(c => c.name.toLowerCase() === nm.toLowerCase())) return alert('A custom match with that name already exists.');
+    state.customSeq = (state.customSeq || 0) + 1;
+    state.custom.push({ id: `C${state.customSeq}`, name: nm, legs: +document.getElementById('cfLegs').value === 2 ? 2 : 1, A, B });
+    save(); render();
+  }
+
+  // Removes a custom match and every place that takes its winner.
+  function deleteCustom(id) {
+    if (!editMode) return;
+    const def = state.custom.find(c => c.id === id);
+    if (!def || !confirm(`Delete "${def.name}"? Any semi-final or final slot using its winner goes back to Auto.`)) return;
+    const refs = s => { s = normSrc(s); return s && s.t === 'w' && s.id === id; };
+    state.custom = state.custom.filter(c => c.id !== id);
+    state.custom.forEach(c => { if (refs(c.A)) c.A = null; if (refs(c.B)) c.B = null; });
+    Object.keys(state.overrides).forEach(k => {
+      const o = state.overrides[k];
+      ['A', 'B'].forEach(s => { if (refs(o[s])) delete o[s]; });
+      if (!Object.keys(o).length) delete state.overrides[k];
+    });
+    save(); render();
+  }
+
+  function flash(id, text) {
+    const b = document.getElementById(id);
+    if (!b) return;
+    const old = b.textContent; b.textContent = text;
+    setTimeout(() => { const x = document.getElementById(id); if (x) x.textContent = old; }, 1200);
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.dataset.tab || t.dataset.goto) return showTab(t.dataset.tab || t.dataset.goto);
+    if (t.dataset.cdel) return deleteCustom(t.dataset.cdel);
+    switch (t.id) {
+      case 'editBtn': if (editMode) lock(); else askPassword(); break;
+      case 'unlockBtn': askPassword(); break;
+      case 'pwCancel': document.getElementById('pwDialog').close(); break;
+      case 'themeBtn': toggleTheme(); break;
+      case 'drawBtn': doDraw(); break;
+      case 'saveSettingsBtn': saveSettings(); break;
+      case 'addCustomBtn': addCustom(); break;
+      case 'exportBtn': {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'winter-clash-2026.json'; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        break;
+      }
+      case 'importBtn': if (editMode) document.getElementById('importFile').click(); break;
+      case 'resetBtn':
+        if (editMode && confirm('Reset everything? The format, player names, the draw and all results will be deleted.')) { state = defaultState(); save(); render(); }
+        break;
+    }
+  });
+
+  document.addEventListener('input', e => {
+    if (e.target.closest('#settingsForm')) updatePreview();
+  });
+
+  document.getElementById('pwForm').addEventListener('submit', submitPassword);
+
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.closest('#settingsForm')) { updatePreview(); return; }
+    if (!editMode) return;
+    if (t.dataset.id) {
+      const id = t.dataset.id, home = +t.dataset.home, away = +t.dataset.away;
+      const prev = state.scores[id];
+      const cur = prev && prev.home === home && prev.away === away ? { ...prev } : { home, away };
+      const raw = t.value.trim();
+      const v = raw === '' ? null : Math.max(0, Math.min(99, parseInt(raw, 10)));
+      cur[t.dataset.side] = Number.isInteger(v) ? v : null;
+      if (!Number.isInteger(cur.h) && !Number.isInteger(cur.a)) delete state.scores[id]; else state.scores[id] = cur;
+      save(); render();
+    } else if (t.dataset.ov) {
+      const id = t.dataset.ov, side = t.dataset.ovside;
+      const o = { ...((state.overrides || {})[id] || {}) };
+      const src = parseSrc(t.value);
+      if (!src) delete o[side];
+      else {
+        const tie = findTie(id);
+        const other = tie ? (side === 'A' ? tie.B.p : tie.A.p) : null;
+        const r = resolveSrc(src);
+        if (r && r.p != null && r.p === other) { alert(`${name(r.p)} is already on the other side of this tie.`); render(); return; }
+        o[side] = src;
+      }
+      if (Object.keys(o).length) state.overrides[id] = o; else delete state.overrides[id];
+      save(); render();
+    } else if (t.dataset.rlegs) {
+      state.roundLegs[t.dataset.rlegs] = +t.value === 2 ? 2 : 1;
+      save(); render();
+    } else if (t.dataset.csrc) {
+      const def = state.custom.find(c => c.id === t.dataset.csrc);
+      if (!def) return;
+      const s = t.dataset.cside, other = s === 'A' ? def.B : def.A;
+      const src = parseSrc(t.value);
+      if (src && srcKey(src) === srcKey(other)) { alert('Both sides of a match cannot be the same.'); render(); return; }
+      def[s] = src;
+      save(); render();
+    } else if (t.dataset.clegs) {
+      const def = state.custom.find(c => c.id === t.dataset.clegs);
+      if (def) { def.legs = +t.value === 2 ? 2 : 1; save(); render(); }
+    } else if (t.dataset.cname) {
+      const def = state.custom.find(c => c.id === t.dataset.cname);
+      const v = t.value.trim().slice(0, 40);
+      if (def && v) def.name = v;
+      save(); render();
+    } else if (t.dataset.pens) {
+      if (t.value === '') delete state.pens[t.dataset.pens];
+      else state.pens[t.dataset.pens] = { w: +t.value, a: +t.dataset.a, b: +t.dataset.b };
+      save(); render();
+    } else if (t.dataset.player) {
+      state.players[+t.dataset.player] = t.value.slice(0, 40);
+      save(); render();
+    } else if (t.id === 'importFile' && t.files[0]) {
+      t.files[0].text().then(txt => {
+        try {
+          const s = JSON.parse(txt);
+          if (!isValidState(s)) throw new Error('bad');
+          state = fillDefaults(s); save(); render(); alert('Tournament data imported.');
+        } catch (err) { alert('That file is not a valid Winter Clash backup.'); }
+        t.value = '';
+      });
+    }
+  });
+
+  function showTab(tab) {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== `tab-${tab}`);
+    try { localStorage.setItem(KEY + ':tab', tab); } catch (e) {}
+    window.scrollTo({ top: 0 });
+  }
+
+  function toggleTheme() {
+    const root = document.documentElement;
+    const isDark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = isDark ? 'light' : 'dark';
+    try { localStorage.setItem(KEY + ':theme', root.dataset.theme); } catch (e) {}
+  }
+
+  try { const th = localStorage.getItem(KEY + ':theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+  render();
+  try { const tab = localStorage.getItem(KEY + ':tab'); if (tab && document.getElementById(`tab-${tab}`)) showTab(tab); } catch (e) {}
+})();
+</script>
+</body>
+</html>
